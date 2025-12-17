@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="tool-page-title">Tools</h2>
+
+<style>
+    .tool-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        width: 100%;
+        margin-top: 30px;
+    }
+
+    .tool-row {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: nowrap;
+    }
+
+    .tool-card {
+        width: 260px;
+        height: 280px;
+        background: #161616;
+        border-radius: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 25px rgba(0,0,0,0.25);
+        transition: 0.25s ease;
+    }
+
+    .tool-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+
+    .tool-card img {
+        width: 65px;
+        height: 65px;
+    }
+
+    .tool-card p {
+        margin-top: 18px;
+        font-size: 20px;
+        font-weight: 600;
+        color: white;
+        text-align: center;
+    }
+</style>
+
+
+<div class="tool-grid">
+
+    <!-- ROW 1 -->
+    <div class="tool-row">
+
+        <a href="{{ url_for('tool', tool_type='word-to-pdf') }}" class="tool-card">
+            <img src="{{ url_for('static', filename='icons/word-to-pdf.svg') }}">
+            <p>Word → PDF</p>
+        </a>
+
+        <a href="{{ url_for('tool', tool_type='excel-to-pdf') }}" class="tool-card">
+            <img src="{{ url_for('static', filename='icons/excel-to-pdf.svg') }}">
+            <p>Excel → PDF</p>
+        </a>
+
+        <a href="{{ url_for('tool', tool_type='ppt-to-pdf') }}" class="tool-card">
+            <img src="{{ url_for('static', filename='icons/ppt-to-pdf.svg') }}">
+            <p>PowerPoint → PDF</p>
+        </a>
+
+        <a href="{{ url_for('tool', tool_type='merge-pdfs') }}" class="tool-card">
+            <img src="{{ url_for('static', filename='icons/merge.svg') }}">
+            <p>Merge PDFs</p>
+        </a>
+
+    </div>
+
+
+    <!-- ROW 2 -->
+    <div class="tool-row">
+
+        <a href="{{ url_for('tool', tool_type='split-pdf') }}" class="tool-card">
+            <img src="{{ url_for('static', filename='icons/split.svg') }}">
+            <p>Split PDF</p>
+        </a>
+
+        <a href="{{ url_for('tool', tool_type='jpg-to-pdf') }}" class="tool-card">
+            <img src="{{ url_for('static', filename='icons/jpg-to-pdf.svg') }}">
+            <p>JPG → PDF</p>
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

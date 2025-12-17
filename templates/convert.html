@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="convert-hero">
+
+  <h1 class="convert-heading">PDF to WORD Converter</h1>
+
+  <p class="convert-subtitle">
+    Convert your PDF to WORD documents with incredible accuracy. <br>
+    
+  </p>
+
+  <form method="post" enctype="multipart/form-data" class="upload-box">
+
+    <label class="upload-btn">
+      <span>Select PDF file</span>
+      <input type="file" name="file" required>
+    </label>
+
+    
+
+    <!-- Hidden fields for existing logic -->
+    <input type="hidden" name="direction" value="from_pdf">
+    <input type="hidden" name="target" value="docx">
+
+  </form>
+
+</div>
+
+{% endblock %}

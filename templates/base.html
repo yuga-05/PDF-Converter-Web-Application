@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PDF Converter</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">PDF Converter</a>
+
+      <!-- Theme Toggle -->
+      <button id="themeToggle" class="theme-btn">🌙</button>
+
+      <nav>
+        {% if session.username %}
+          <a href="/dashboard">Dashboard</a>
+          <a href="/logout">Logout ({{ session.username}})</a>
+        {% else %}
+          <a href="/login">Login</a>
+          <a href="/register">Register</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+        {% for category, msg in messages %}
+          <li class="flash {{ category }}">{{ msg }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Theme Toggle Script -->
+  <script>
+    const html = document.documentElement;
+    const btn = document.getElementById('themeToggle');
+
+    // Load saved mode
+    if(localStorage.getItem("theme")){
+        html.setAttribute("data-theme", localStorage.getItem("theme"));
+        btn.textContent = localStorage.getItem("theme") === "light" ? "🌙" : "☀️";
+    }
+
+    // Toggle mode
+    btn.addEventListener("click", () => {
+      const current = html.getAttribute("data-theme");
+      const next = current === "light" ? "dark" : "light";
+      html.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+      btn.textContent = next === "light" ? "🌙" : "☀️";
+    });
+  </script>
+
+</body>
+</html>
